@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northlight — Scottish Landscape Photography Walks & Tuition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light;
+    --paper:#ece4d3;
+    --paper-2:#e3d9c4;
+    --ink:#191b13;
+    --ink-soft:#3f4234;
+    --peat:#1d2218;
+    --moss:#2f3b2e;
+    --bracken:#5d4a35;
+    --brass:#9c6f2b;
+    --brass-soft:#c79a52;
+    --stone:#bcae93;
+    --hairline:rgba(25,27,19,.18);
+    --serif:"Fraunces", Georgia, serif;
+    --sans:"Hanken Grotesk", system-ui, sans-serif;
+    --shadow:0 26px 60px -28px rgba(29,34,24,.6);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:#ece4d3}
+  body{background:#ece4d3;background:var(--paper);color:#191b13;color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  ::selection{background:var(--brass);color:var(--paper)}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+  @media(max-width:680px){.wrap{padding:0 22px}}
+
+  .scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+  .eyebrow{font-family:var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--bracken);display:inline-flex;align-items:center;gap:14px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--brass);display:inline-block}
+  .eyebrow.center::before{display:none}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;letter-spacing:-.01em}
+  h1 em,h2 em,h3 em,.it{font-style:italic;font-weight:400;color:var(--bracken)}
+  p{max-width:62ch}
+
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;cursor:pointer;padding:15px 26px;border-radius:2px;border:1px solid transparent;transition:.45s cubic-bezier(.2,.7,.2,1)}
+  .btn-solid{background:var(--ink);color:var(--paper)}
+  .btn-solid:hover{background:var(--moss)}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .btn .ar{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover .ar{transform:translateX(5px)}
+  .link-underline{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ink);text-decoration:none;position:relative;padding-bottom:3px}
+  .link-underline::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform:scaleX(1);transform-origin:right;transition:transform .4s ease}
+  .link-underline:hover::after{transform:scaleX(0);transform-origin:left}
+
+  .topbar{background:var(--peat);color:var(--paper);font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-align:center;padding:9px 20px}
+  .topbar span{opacity:.78}
+  .topbar b{font-weight:600;color:var(--brass-soft)}
+
+  header{position:sticky;top:0;z-index:100;background:rgba(236,228,211,.9);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .4s,box-shadow .4s}
+  header.scrolled{border-bottom-color:var(--hairline);box-shadow:0 10px 30px -22px rgba(29,34,24,.5)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1}
+  .brand .mark{font-family:var(--serif);font-size:26px;letter-spacing:.04em;font-variation-settings:"opsz" 40}
+  .brand .sub{font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--bracken);margin-top:5px}
+  .nav-links{display:flex;align-items:center;gap:36px}
+  .nav-links a{font-family:var(--sans);font-size:13px;font-weight:500;letter-spacing:.03em;color:var(--ink);text-decoration:none;position:relative;padding:4px 0}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--brass);transition:width .35s ease}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{padding:11px 22px;font-size:12px}
+  .menu-btn{display:none;background:none;border:none;font-family:var(--sans);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+  @media(max-width:900px){.nav-links{display:none}.menu-btn{display:block}}
+
+  .hero{position:relative;height:92vh;min-height:620px;max-height:920px;display:flex;align-items:flex-end;overflow:hidden;background:#26301f}
+  .hero-img{position:absolute;inset:0;transform:scale(1.07);animation:slowzoom 20s ease-out forwards}
+  @keyframes slowzoom{to{transform:scale(1)}}
+  .hero-content{position:relative;z-index:2;width:100%;padding-bottom:74px;color:var(--paper)}
+  .hero .eyebrow{color:#ecdfc4}
+  .hero .eyebrow::before{background:var(--brass-soft)}
+  .hero h1{color:#fbf6ec;font-size:clamp(42px,7vw,104px);max-width:16ch;margin:24px 0 0;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  .hero h1 em{color:#eec587}
+  .hero p{color:#f2ede1;font-size:clamp(15px,1.5vw,18px);max-width:46ch;margin:28px 0 36px;font-weight:400;text-shadow:0 1px 16px rgba(0,0,0,.4)}
+  .hero-cta{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+  .hero .btn-solid{background:var(--paper);color:var(--ink)}
+  .hero .btn-solid:hover{background:var(--brass-soft);color:var(--ink)}
+  .hero .link-underline{color:#fbf6ec}
+  .credit{position:absolute;right:30px;bottom:22px;z-index:3;color:rgba(251,246,236,.6);font-family:var(--sans);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+  .scrollcue{position:absolute;left:50%;bottom:26px;z-index:3;transform:translateX(-50%);width:1px;height:46px;background:linear-gradient(#fbf6ec,transparent);opacity:.6;animation:cue 2.4s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:translateX(-50%) scaleY(.4);opacity:.2}50%{transform:translateX(-50%) scaleY(1);opacity:.7}}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.07s}.d2{transition-delay:.2s}.d3{transition-delay:.33s}.d4{transition-delay:.46s}
+
+  .intro{background:var(--paper);padding:130px 0 110px;text-align:center}
+  .intro h2{font-size:clamp(28px,3.6vw,46px);max-width:21ch;margin:26px auto 0;line-height:1.18}
+  .intro .lead{margin:34px auto 0;font-size:18px;color:var(--ink-soft);max-width:60ch}
+  .rule{width:1px;height:64px;background:var(--brass);margin:46px auto 0;opacity:.6}
+
+  .learn{background:var(--paper);padding:30px 0 120px}
+  .learn-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;padding-bottom:40px;border-bottom:1px solid var(--hairline);margin-bottom:64px}
+  .learn-head h2{font-size:clamp(30px,4vw,52px);max-width:14ch}
+  .learn-head p{color:var(--ink-soft);max-width:34ch}
+  .cols{display:grid;grid-template-columns:repeat(3,1fr)}
+  .col{padding:0 40px;position:relative}
+  .col:first-child{padding-left:0}.col:last-child{padding-right:0}
+  .col + .col::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:var(--hairline)}
+  .col .num{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--brass);display:block;margin-bottom:18px}
+  .col h3{font-size:26px;margin-bottom:14px}
+  .col p{font-size:15px;color:var(--ink-soft)}
+  @media(max-width:820px){.cols{grid-template-columns:1fr}.col{padding:0!important}.col + .col::before{display:none}.col + .col{padding-top:44px;margin-top:44px;border-top:1px solid var(--hairline)}}
+
+  .guide{background:var(--paper-2);padding:120px 0}
+  .guide-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:80px;align-items:center}
+  .guide-photo{position:relative;aspect-ratio:4/5;overflow:hidden;box-shadow:var(--shadow);background:#26301f}
+  .guide-photo .scene{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .guide-photo:hover .scene{transform:scale(1.05)}
+  .badge{position:absolute;left:24px;bottom:24px;z-index:2;background:var(--paper);padding:16px 20px;max-width:210px;box-shadow:0 16px 40px -20px rgba(0,0,0,.55)}
+  .badge .star{color:var(--brass);font-family:var(--serif);font-style:italic;font-size:14px;letter-spacing:.02em}
+  .badge .yr{font-family:var(--serif);font-size:30px;line-height:1;margin-top:4px}
+  .badge .cap{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bracken);margin-top:8px;line-height:1.5}
+  .guide-text h2{font-size:clamp(30px,4vw,50px);margin:24px 0 0;max-width:13ch}
+  .guide-text p{margin-top:24px;font-size:16.5px;color:var(--ink-soft)}
+  .sign{margin-top:34px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+  .sign .name{font-family:var(--serif);font-style:italic;font-size:30px;color:var(--ink)}
+  .sign .role{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--bracken)}
+  @media(max-width:880px){.guide-grid{grid-template-columns:1fr;gap:44px}}
+
+  .band{position:relative;height:78vh;min-height:480px;display:flex;align-items:center;overflow:hidden;background:#23271a}
+  .band-content{position:relative;z-index:2;color:var(--paper);max-width:560px}
+  .band-content .eyebrow{color:#ecdfc4}.band-content .eyebrow::before{background:var(--brass-soft)}
+  .band-content h2{color:#fbf6ec;font-size:clamp(28px,3.8vw,48px);margin:22px 0 0;max-width:16ch}
+  .band-content p{color:#f2ede1;margin-top:22px;font-size:16px;max-width:42ch}
+
+  .walks{background:var(--paper);padding:120px 0}
+  .walks-head{text-align:center;margin-bottom:64px}
+  .walks-head h2{font-size:clamp(30px,4.4vw,56px);margin-top:22px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .card{position:relative;display:block;text-decoration:none;color:inherit;overflow:hidden}
+  .card .photo{position:relative;aspect-ratio:3/4;overflow:hidden;background:#26301f}
+  .card .photo .scene{transition:transform 1.3s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .photo .scene{transform:scale(1.07)}
+  .card .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 38%,rgba(15,17,10,.78) 100%)}
+  .card .meta{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:26px;color:#fbf6ec}
+  .card .kicker{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#eec587}
+  .card h3{color:#fbf6ec;font-size:28px;margin:8px 0 6px}
+  .card .desc{font-family:var(--sans);font-size:13px;color:#ece4d6;max-width:30ch;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s ease,opacity .5s ease,margin .5s ease}
+  .card:hover .desc{max-height:90px;opacity:1;margin-top:4px}
+  .card .go{margin-top:12px;display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fbf6ec}
+  .card.bespoke .photo{background:var(--moss);display:flex;align-items:center;justify-content:center}
+  .card.bespoke .photo::after{background:linear-gradient(180deg,transparent 50%,rgba(15,17,10,.5) 100%)}
+  .card.bespoke .glyph{position:relative;z-index:1;font-family:var(--serif);font-style:italic;font-size:88px;color:rgba(238,197,135,.26)}
+  @media(max-width:820px){.grid3{grid-template-columns:1fr;gap:18px}.card .photo{aspect-ratio:16/10}.card .desc{max-height:90px;opacity:1;margin-top:4px}}
+
+  .quote{background:var(--paper);padding:130px 0;text-align:center}
+  .quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.6vw,44px);line-height:1.3;max-width:20ch;margin:30px auto 0;color:var(--ink)}
+  .quote .by{margin-top:34px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--bracken)}
+
+  .final{background:var(--peat);color:var(--paper);padding:110px 0;text-align:center}
+  .final .eyebrow{color:#d3c5a4}.final .eyebrow::before{background:var(--brass-soft)}
+  .final h2{color:#fbf6ec;font-size:clamp(32px,5vw,64px);margin:24px auto 0;max-width:16ch}
+  .final p{color:#e6dfce;margin:24px auto 36px;font-size:16px}
+  .final .btn-solid{background:var(--paper);color:var(--ink)}
+  .final .btn-solid:hover{background:var(--brass-soft)}
+
+  footer{background:#15180f;color:#cfc9b6;padding:80px 0 36px;font-size:13px}
+  .foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(247,242,231,.12)}
+  .foot-brand .mark{font-family:var(--serif);font-size:30px;color:#fbf6ec;letter-spacing:.04em}
+  .foot-brand p{margin-top:18px;max-width:34ch;color:#aaa491}
+  .foot-col h4{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#d3c5a4;margin-bottom:18px}
+  .foot-col a{display:block;color:#cfc9b6;text-decoration:none;margin-bottom:11px;transition:color .3s}
+  .foot-col a:hover{color:var(--brass-soft)}
+  .foot-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:28px;font-family:var(--sans);font-size:11px;letter-spacing:.05em;color:#827d6c}
+  @media(max-width:820px){.foot-top{grid-template-columns:1fr 1fr;gap:36px}}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1!important;transform:none!important}.hero-img{transform:none!important}}
+</style>
+</head>
+<body>
+
+  <div class="topbar"><span>Small-group walks · Glen Coe · Isle of Skye · Assynt —</span> <b>2026 dates now open</b></div>
+
+  <header id="header">
+    <div class="wrap nav">
+      <a class="brand" href="#"><span class="mark">Northlight</span><span class="sub">Scottish Landscape Photography</span></a>
+      <nav class="nav-links">
+        <a href="#walks">The Walks</a><a href="#learn">Tuition</a><a href="#guide">Stephen Kemp</a><a href="#quote">Journal</a><a href="#final">Contact</a>
+      </nav>
+      <a href="#final" class="btn btn-ghost nav-cta">Book a walk</a>
+      <button class="menu-btn" aria-label="Open menu">Menu</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-img">
+      <svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93a0a0"/><stop offset=".5" stop-color="#bdb198"/><stop offset="1" stop-color="#d8caac"/></linearGradient>
+          <radialGradient id="hSun" cx="60%" cy="80%" r="60%"><stop offset="0" stop-color="#f7eed5" stop-opacity=".95"/><stop offset=".45" stop-color="#f0e3c2" stop-opacity=".35"/><stop offset="1" stop-color="#f0e3c2" stop-opacity="0"/></radialGradient>
+          <linearGradient id="hDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11150c" stop-opacity="0"/><stop offset=".62" stop-color="#11150c" stop-opacity=".15"/><stop offset="1" stop-color="#11150c" stop-opacity=".94"/></linearGradient>
+          <filter id="hBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="17"/></filter>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#hSky)"/>
+        <rect width="1600" height="1000" fill="url(#hSun)"/>
+        <path d="M0,512 C300,468 520,500 760,476 C1020,452 1280,500 1600,468 L1600,1000 L0,1000 Z" fill="#8a9590"/>
+        <ellipse cx="720" cy="556" rx="760" ry="58" fill="#e7dcc4" opacity=".55" filter="url(#hBlur)"/>
+        <path d="M0,600 C260,558 480,600 720,584 C1000,565 1300,610 1600,572 L1600,1000 L0,1000 Z" fill="#6b7a6e"/>
+        <ellipse cx="900" cy="662" rx="820" ry="52" fill="#ded2b9" opacity=".42" filter="url(#hBlur)"/>
+        <path d="M0,706 C300,664 560,706 820,690 C1100,670 1340,712 1600,690 L1600,1000 L0,1000 Z" fill="#47543d"/>
+        <path d="M0,824 C320,782 600,822 880,810 C1140,798 1380,826 1600,812 L1600,1000 L0,1000 Z" fill="#2f382a"/>
+        <rect width="1600" height="1000" fill="url(#hDark)"/>
+      </svg>
+    </div>
+    <div class="hero-content wrap">
+      <span class="eyebrow reveal in">Photography walks &amp; tuition — Scottish Highlands</span>
+      <h1 class="reveal in d1">Stand before the Highlands &mdash; and finally know how to <em>photograph</em> them.</h1>
+      <p class="reveal in d2">Half- and full-day walks with award-winning photographer Stephen Kemp. Bring any camera, even the phone in your pocket. Leave with photographs you'll want to print.</p>
+      <div class="hero-cta reveal in d3">
+        <a href="#walks" class="btn btn-solid">Plan your walk <span class="ar">&rarr;</span></a>
+        <a href="#guide" class="link-underline">Meet your guide</a>
+      </div>
+    </div>
+    <div class="credit">Glen Coe, Lochaber</div>
+    <div class="scrollcue"></div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro wrap">
+    <span class="eyebrow center reveal">For the traveller who came to see</span>
+    <h2 class="reveal d1">You travelled a long way for these views. Let's make sure you take them home.</h2>
+    <p class="lead reveal d2">The mist lifting off Glen Coe. Light breaking across the Trotternish ridge. A loch gone perfectly still at dawn. Northlight is for the visitor who can see the beauty in front of them, but not yet capture it &mdash; and that is exactly what we'll change, on foot, in a single unhurried day.</p>
+    <div class="rule reveal d2"></div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="learn wrap" id="learn">
+    <div class="learn-head">
+      <h2 class="reveal">What you'll learn in a day on the hill</h2>
+      <p class="reveal d1">No lecture rooms and no jargon. Everything is taught where it matters &mdash; out in the landscape, camera in hand.</p>
+    </div>
+    <div class="cols">
+      <div class="col reveal d1"><span class="num">01</span><h3>Composition</h3><p>Read the land. Learn where to stand, what to leave out, and why a photograph holds together &mdash; or falls apart.</p></div>
+      <div class="col reveal d2"><span class="num">02</span><h3>Light &amp; weather</h3><p>Scotland's restless weather is a gift. Know which hours and which skies turn a good scene into an unforgettable one.</p></div>
+      <div class="col reveal d3"><span class="num">03</span><h3>Your camera</h3><p>Step out of auto with confidence &mdash; on a DSLR, a mirrorless body, or simply the phone you already carry.</p></div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="guide" id="guide">
+    <div class="wrap guide-grid">
+      <div class="guide-photo reveal">
+        <svg class="scene" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aeb4ad"/><stop offset=".55" stop-color="#cabd9f"/><stop offset="1" stop-color="#ddceac"/></linearGradient>
+            <radialGradient id="gSun" cx="68%" cy="40%" r="55%"><stop offset="0" stop-color="#f8efd6" stop-opacity=".9"/><stop offset="1" stop-color="#f8efd6" stop-opacity="0"/></radialGradient>
+            <filter id="gBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+          </defs>
+          <rect width="800" height="1000" fill="url(#gSky)"/>
+          <rect width="800" height="1000" fill="url(#gSun)"/>
+          <path d="M0,470 C160,440 300,468 440,452 C580,436 700,468 800,448 L800,1000 L0,1000 Z" fill="#8d978f"/>
+          <ellipse cx="400" cy="520" rx="520" ry="46" fill="#e6dbc2" opacity=".5" filter="url(#gBlur)"/>
+          <path d="M0,560 C180,524 320,560 470,548 C620,536 720,566 800,548 L800,1000 L0,1000 Z" fill="#67746a"/>
+          <path d="M0,690 C200,652 360,690 520,680 C660,672 740,694 800,684 L800,1000 L0,1000 Z" fill="#3f4b39"/>
+          <!-- lone photographer on the ridge -->
+          <g fill="#1b2016">
+            <path d="M470,690 l8,-34 l9,0 l8,34 z"/>
+            <rect x="475" y="624" width="16" height="34" rx="6"/>
+            <circle cx="483" cy="616" r="8"/>
+            <path d="M449,694 l11,-44 M460,650 l9,44 M455,650 l5,0" stroke="#1b2016" stroke-width="3" fill="none"/>
+            <rect x="451" y="641" width="16" height="9" rx="2"/>
+          </g>
+          <path d="M0,706 C220,672 380,706 540,698 C680,691 740,710 800,702 L800,1000 L0,1000 Z" fill="#2c352700"/>
+        </svg>
+        <div class="badge">
+          <div class="star">&#9733; Award-winning</div>
+          <div class="yr">2024</div>
+          <div class="cap">Scottish Landscape<br>Photographer of the Year</div>
+        </div>
+      </div>
+      <div class="guide-text">
+        <span class="eyebrow reveal">Your guide</span>
+        <h2 class="reveal d1">Stephen Kemp has spent twenty years learning this light.</h2>
+        <p class="reveal d2">From the Cairngorm plateau to the sea cliffs of Skye, Stephen has walked and photographed Scotland in every season and every mood of weather. Named Scottish Landscape Photographer of the Year in 2024, he teaches the way he shoots: patiently, on location, and entirely without jargon.</p>
+        <p class="reveal d2">Whether you've never left auto mode or you're chasing one particular shot, he meets you where you are &mdash; and shows you exactly what he has learned to look for.</p>
+        <div class="sign reveal d3"><span class="name">Stephen Kemp</span><span class="role">Accredited Landscape Photographer</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE BAND -->
+  <section class="band">
+    <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="bSky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7e74"/><stop offset=".55" stop-color="#cf9f5f"/><stop offset="1" stop-color="#f0cf8c"/></linearGradient>
+        <radialGradient id="bSun" cx="74%" cy="72%" r="50%"><stop offset="0" stop-color="#ffe9b0" stop-opacity=".95"/><stop offset=".5" stop-color="#f3cd84" stop-opacity=".3"/><stop offset="1" stop-color="#f3cd84" stop-opacity="0"/></radialGradient>
+        <linearGradient id="bDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#11150c" stop-opacity=".82"/><stop offset=".55" stop-color="#11150c" stop-opacity=".3"/><stop offset="1" stop-color="#11150c" stop-opacity="0"/></linearGradient>
+        <filter id="bBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+      </defs>
+      <rect width="1600" height="900" fill="url(#bSky2)"/>
+      <rect width="1600" height="900" fill="url(#bSun)"/>
+      <path d="M0,470 C320,430 560,470 820,452 C1080,434 1340,476 1600,448 L1600,900 L0,900 Z" fill="#9c8a6e" opacity=".9"/>
+      <ellipse cx="900" cy="520" rx="820" ry="56" fill="#f3dcae" opacity=".5" filter="url(#bBlur)"/>
+      <path d="M0,560 C300,520 560,562 820,548 C1080,534 1340,576 1600,552 L1600,900 L0,900 Z" fill="#6c6047"/>
+      <path d="M0,680 C320,640 580,680 860,668 C1120,657 1360,692 1600,676 L1600,900 L0,900 Z" fill="#3c3a2b"/>
+      <rect width="1600" height="900" fill="url(#bDark)"/>
+    </svg>
+    <div class="wrap">
+      <div class="band-content">
+        <span class="eyebrow reveal">A morning on location</span>
+        <h2 class="reveal d1">We chase the good light, then take our time with it.</h2>
+        <p class="reveal d2">Most walks begin before the crowds arrive. We find a viewpoint, talk through the shot, and stay long enough to watch the scene change &mdash; because the best photograph is rarely the first one.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALKS -->
+  <section class="walks wrap" id="walks">
+    <div class="walks-head">
+      <span class="eyebrow center reveal">Where we go</span>
+      <h2 class="reveal d1">Choose your landscape</h2>
+    </div>
+    <div class="grid3">
+      <a href="#final" class="card reveal d1">
+        <div class="photo">
+          <svg class="scene" viewBox="0 0 800 1066" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="cgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a9893"/><stop offset="1" stop-color="#c3b59a"/></linearGradient>
+            <filter id="cgB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="13"/></filter></defs>
+            <rect width="800" height="1066" fill="url(#cgSky)"/>
+            <path d="M0,360 C180,300 340,360 500,330 C640,304 720,350 800,326 L800,1066 L0,1066 Z" fill="#6d7b6c"/>
+            <ellipse cx="400" cy="420" rx="520" ry="48" fill="#dcd0b6" opacity=".5" filter="url(#cgB)"/>
+            <path d="M0,470 C200,410 360,470 520,448 C660,430 740,468 800,450 L800,1066 L0,1066 Z" fill="#49583f"/>
+            <path d="M0,610 C220,556 380,612 540,596 C680,582 740,614 800,602 L800,1066 L0,1066 Z" fill="#33402c"/>
+            <path d="M0,780 C240,730 420,784 600,772 C700,766 760,786 800,778 L800,1066 L0,1066 Z" fill="#222b1d"/>
+            <path d="M404,470 q-6,120 4,300" stroke="#e9e0cc" stroke-width="5" fill="none" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="meta"><span class="kicker">Lochaber</span><h3>Glen Coe</h3><div class="desc">Brooding peaks, hidden waterfalls and the vast emptiness of Rannoch Moor. The most cinematic glen in Scotland.</div><span class="go">Half &amp; full day &rarr;</span></div>
+      </a>
+      <a href="#final" class="card reveal d2">
+        <div class="photo">
+          <svg class="scene" viewBox="0 0 800 1066" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs><linearGradient id="csSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8e9aa1"/><stop offset=".6" stop-color="#a9aea6"/><stop offset="1" stop-color="#b9b39d"/></linearGradient>
+            <filter id="csB" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="15"/></filter></defs>
+            <rect width="800" height="1066" fill="url(#csSky)"/>
+            <ellipse cx="360" cy="300" rx="600" ry="80" fill="#c9c2ad" opacity=".55" filter="url(#csB)"/>
+            <ellipse cx="520" cy="200" rx="420" ry="60" fill="#7f8a8c" opacity=".45" filter="url(#csB)"/>
+            <path d="M0,560 C160,520 300,556 440,548 C600,538 700,560 800,548 L800,1066 L0,1066 Z" fill="#5b6660"/>
+            <!-- pinnacle (Old Man of Storr) -->
+            <path d="M150,560 C150,470 168,402 184,402 C202,402 214,486 214,560 Z" fill="#3a4239"/>
+            <path d="M236,560 C238,500 250,452 260,452 C272,452 280,512 282,560 Z" fill="#444d41"/>
+            <path d="M0,640 C200,596 360,642 520,628 C660,616 740,646 800,634 L800,1066 L0,1066 Z" fill="#2e362b"/>
+            <path d="M0,820 C240,786 420,824 600,814 C700,809 760,824 800,818 L800,1066 L0,1066 Z" fill="#1f2619"/>
+          </svg>
+        </div>
+        <div class="meta"><span class="kicker">Trotternish</span><h3>Isle of Skye</h3><div class="desc">The Storr, the Quiraing and weather that turns on a sixpence. Drama in every direction you point the lens.</div><span class="go">Full day &rarr;</span></div>
+      </a>
+      <a href="#final" class="card bespoke reveal d3">
+        <div class="photo"><span class="glyph">&amp;</span></div>
+        <div class="meta"><span class="kicker">Just for you</span><h3>Private &amp; bespoke</h3><div class="desc">A walk built around you, anywhere in the Highlands. One to one, or a small group of friends.</div><span class="go">Enquire &rarr;</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote wrap" id="quote">
+    <span class="eyebrow center reveal">From a recent walk</span>
+    <blockquote class="reveal d1">"I arrived with a camera I didn't understand and left with three photographs now framed in our hall."</blockquote>
+    <div class="by reveal d2">Marianne D. &middot; Visitor from Toronto</div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final" id="final">
+    <div class="wrap">
+      <span class="eyebrow center reveal">Plan your visit</span>
+      <h2 class="reveal d1">Walks run March to October.</h2>
+      <p class="reveal d2">Small groups, every level welcome, cameras and phones alike.</p>
+      <a href="#" class="btn btn-solid reveal d3">Check 2026 dates <span class="ar">&rarr;</span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand"><div class="mark">Northlight</div><p>Landscape photography walks and tuition across the Scottish Highlands, led by Stephen Kemp.</p></div>
+        <div class="foot-col"><h4>Explore</h4><a href="#walks">Glen Coe</a><a href="#walks">Isle of Skye</a><a href="#walks">Private walks</a><a href="#learn">Tuition</a></div>
+        <div class="foot-col"><h4>Practical</h4><a href="#">Dates &amp; prices</a><a href="#">What to bring</a><a href="#">Gift vouchers</a><a href="#">FAQ</a></div>
+        <div class="foot-col"><h4>Keep in touch</h4><a href="#">Instagram</a><a href="#">The Journal</a><a href="#final">Contact</a><a href="#">Newsletter</a></div>
+      </div>
+      <div class="foot-bot">
+        <span>&copy; 2026 Northlight Photography. Based in the Highlands &middot; Walks across Scotland.</span>
+        <span>Landscape artwork is illustrative — a placeholder for Stephen's photography.</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  var header=document.getElementById('header');
+  window.addEventListener('scroll',function(){header.classList.toggle('scrolled',window.scrollY>20);},{passive:true});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal:not(.in)').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
